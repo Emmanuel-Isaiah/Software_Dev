@@ -1,0 +1,97 @@
+:root {
+  --bg: #f7f7f5;
+  --card: #ffffff;
+  --ink: #1d232a;
+  --muted: #5d6670;
+  --line: #e2e4e7;
+  --accent: #1f5fbf;
+  --ok: #1d7a46;
+  --warn: #9a6200;
+  --bad: #b3261e;
+  --radius: 10px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171a;
+    --card: #1c2025;
+    --ink: #e7e9ec;
+    --muted: #9aa3ad;
+    --line: #2d333a;
+    --accent: #7aa7ff;
+    --ok: #5cc98a;
+    --warn: #e2b14e;
+    --bad: #ff8a80;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.top { padding: 40px 0 16px; }
+h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.lede { max-width: 70ch; color: var(--muted); margin: 0; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 16px 0;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+.drop {
+  display: flex; flex-direction: column; gap: 4px;
+  border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 16px; cursor: pointer;
+}
+.drop:hover { border-color: var(--accent); }
+.drop-title { font-weight: 600; }
+.drop-hint { color: var(--muted); font-size: 0.9rem; }
+.drop input { margin-top: 8px; max-width: 100%; }
+fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; margin: 0; }
+legend { padding: 0 4px; font-weight: 600; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.checks label { white-space: nowrap; }
+.inline { display: inline-flex; align-items: center; gap: 8px; margin: 16px 16px 0 0; }
+input[type="number"], select {
+  font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--card); color: var(--ink); width: 8rem;
+}
+button {
+  font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; margin-top: 16px; }
+@media (prefers-color-scheme: dark) { button.primary { color: #0b1220; } }
+button.link { border: 0; background: none; color: var(--accent); padding: 0; margin-top: 12px; text-decoration: underline; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; padding-bottom: 32px; }
+.error { color: var(--bad); min-height: 1.5em; margin: 8px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; }
+.stat .num { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat span:last-child { color: var(--muted); font-size: 0.85rem; }
+.stat.ok .num { color: var(--ok); }
+.stat.bad .num { color: var(--bad); }
+.stat.warn .num { color: var(--warn); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px; margin: 8px 0 12px; }
+.toolbar .inline { margin-top: 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+th { font-weight: 600; color: var(--muted); }
+table.grand { width: auto; margin-bottom: 12px; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; border: 1px solid currentColor; }
+.pill.match { color: var(--ok); }
+.pill.mismatch { color: var(--bad); }
+.pill.missing_in_report, .pill.missing_in_source { color: var(--warn); }
+.bad-text { color: var(--bad); font-weight: 600; }
+.warn-box { border-left: 3px solid var(--warn); padding: 8px 12px; background: color-mix(in srgb, var(--warn) 10%, transparent); }
+a { color: var(--accent); }

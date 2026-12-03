@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emmanuel Isaiah · Software Engineer (Data)</title>
+  <meta name="description" content="Emmanuel Isaiah, software engineer focused on data systems, based in Waterloo, Ontario. Python, SQL, APIs and data pipelines.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top">Emmanuel Isaiah</a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <p class="eyebrow">Software Engineer · Data &amp; Backend · Waterloo, ON</p>
+      <h1>I build the software that keeps data correct, from the pipeline to the report.</h1>
+      <p class="lede">
+        Computer Science graduate with four years across data engineering, BI development and business analysis.
+        I write Python and SQL services, data validation tooling and APIs, and I'm used to working directly with the
+        people who rely on the numbers.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="Emmanuel-Isaiah-Resume.pdf">Resume (PDF)</a>
+        <a class="btn" href="https://github.com/Emmanuel-Isaiah">GitHub</a>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+      <p class="section-lede">Each one comes from a problem I ran into at work, rebuilt as standalone, tested software.</p>
+
+      <article class="project">
+        <div class="project-body">
+          <h3>Recon <span class="tag">JavaScript</span></h3>
+          <p>
+            A browser app that checks whether a report ties back to its source data. It aggregates both files to the
+            same grain and lists every group that matches, differs or is missing on one side. Files never leave the
+            browser, so it is safe for financial data.
+          </p>
+          <ul class="bullets">
+            <li>Hand-written RFC 4180 CSV parser and accounting-format number parsing</li>
+            <li>Totals computed in integer cents to rule out floating-point false mismatches</li>
+            <li>Framework-free ES modules; logic unit-tested with Node's test runner; CI and GitHub Pages deploy</li>
+          </ul>
+          <p class="links">
+            <a href="https://emmanuel-isaiah.github.io/Software_Dev/recon-web/">Live demo</a>
+            <a href="https://github.com/Emmanuel-Isaiah/Software_Dev/tree/main/recon-web">Source</a>
+          </p>
+        </div>
+        <img class="shot" src="img/recon.png" alt="Recon showing 3 matching groups, 1 mismatch and 2 groups missing on one side" loading="lazy" width="1200" height="1330">
+      </article>
+
+      <article class="project">
+        <div class="project-body">
+          <h3>Delivery KPI API <span class="tag">Python · FastAPI</span></h3>
+          <p>
+            A REST service that stores shipments and reports on-time delivery performance by carrier. It turns the
+            delivery-KPI dashboards I used to build into an API other systems can call.
+          </p>
+          <ul class="bullets">
+            <li>FastAPI, SQLAlchemy 2 and Pydantic v2; filtering, pagination and OpenAPI docs</li>
+            <li>CSV bulk load that inserts valid rows and returns the bad ones by line number</li>
+            <li>KPI definitions isolated in pure functions; per-test in-memory database; Docker and CI</li>
+          </ul>
+          <p class="links">
+            <a href="https://github.com/Emmanuel-Isaiah/Software_Dev/tree/main/delivery-kpi-api">Source</a>
+          </p>
+        </div>
+        <pre class="code" aria-label="Example API response"><code><span class="c">$ curl -s localhost:8000/kpis | jq '.by_carrier[0]'</span>
+{
+  "carrier": "Canada Post",
+  "shipments": 88,
+  "delivered": 80,
+  "on_time_rate": 0.875,
+  "avg_transit_days": 3.74,
+  "late_open": 5
+}</code></pre>
+      </article>
+
+      <article class="project">
+        <div class="project-body">
+          <h3>rowguard <span class="tag">Python · CLI</span></h3>
+          <p>
+            Declarative validation for CSV extracts. Describe what good data looks like in YAML, and rowguard reports
+            the exact lines that break each rule and exits non-zero, so it can gate a CI job or a pipeline step.
+          </p>
+          <ul class="bullets">
+            <li>Pluggable rule registry: not_null, unique, in_set, range, regex, row_count, sum_equals</li>
+            <li>Reconciles column totals against source control totals using Decimal</li>
+            <li>Installable package with a console script; tested on Python 3.10 to 3.13 in CI</li>
+          </ul>
+          <p class="links">
+            <a href="https://github.com/Emmanuel-Isaiah/Software_Dev/tree/main/rowguard">Source</a>
+          </p>
+        </div>
+        <pre class="code" aria-label="Example command line output"><code><span class="c">$ rowguard validate orders.csv -r orders.rules.yaml</span>
+FAIL  orders.csv  (5 rows, 8 rules)
+  - unique: [order_id] 1 row(s) repeat a value seen earlier
+      lines: 5
+  - not_null: [qty] 1 row(s) are empty
+      lines: 4
+  - range: [qty] 1 row(s) are not numeric or not >= 0
+      lines: 6
+<span class="c">$ echo $?</span>
+1</code></pre>
+      </article>
+    </section>
+
+    <section class="wrap section" id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <div class="when">Jan 2026 – Apr 2026</div>
+          <div>
+            <h3>Business Information Analyst (Co-op) · Irving Consumer Products</h3>
+            <p class="where">Toronto, ON</p>
+            <p>Consolidated JD Edwards ERP and other production data into one validated data model with SQL, DAX and
+              Power Query. Designed and tested more than ten paginated reports, reconciling every output with the
+              business owners before release.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">Jan 2025 – Oct 2025</div>
+          <div>
+            <h3>Data Engineer (Contract) · EMINAD Nigeria Limited</h3>
+            <p class="where">Remote</p>
+            <p>Traced and fixed integration issues across AWS and Azure services and SQL and NoSQL databases. Added
+              structured logging that cut issue turnaround by 30%, and wrote an environment setup guide that cut
+              onboarding time by 40%.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">Sep 2022 – Apr 2024</div>
+          <div>
+            <h3>Business Analyst · Ladec Logistics Services Limited</h3>
+            <p class="where">Nigeria</p>
+            <p>Automated manual reporting, saving ten hours a week and cutting rework by about half. Wrote functional
+              specs and UAT scripts for reporting and process changes delivered in Agile sprints, and worked with
+              vendors on integration fixes.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">Apr 2019 – Oct 2021</div>
+          <div>
+            <h3>Data Analyst Intern · Dell and Bells</h3>
+            <p class="where">Nigeria</p>
+            <p>Built predictive models forecasting production performance, contributing to a 12% reduction in operating costs.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap section" id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <div class="skills">
+        <div><h3>Languages</h3><p>Python, SQL, JavaScript, R, DAX</p></div>
+        <div><h3>Backend &amp; tooling</h3><p>FastAPI, SQLAlchemy, Pydantic, pytest, Git, GitHub Actions, Docker</p></div>
+        <div><h3>Data</h3><p>ETL/ELT, data modelling, dbt, Airflow, Snowflake, Microsoft Fabric, Power BI</p></div>
+        <div><h3>Cloud</h3><p>Azure, AWS, GCP</p></div>
+        <div><h3>Ways of working</h3><p>Requirements, technical specs, test plans and UAT, Agile/Scrum, Jira, Confluence</p></div>
+      </div>
+      <h3 class="sub">Education &amp; certifications</h3>
+      <ul class="plain">
+        <li><strong>BSc Computer Science</strong>, Landmark University, Nigeria (2022)</li>
+        <li><strong>Postgraduate Diploma, Business Analytics</strong>, Lambton College, Ontario (2026, Dean's Honour List)</li>
+        <li>Microsoft Certified: Fabric Data Engineer Associate (DP-700) · Project Management Professional (PMP)</li>
+      </ul>
+    </section>
+
+    <section class="wrap section contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p>I'm looking for software engineering and data engineering roles in Waterloo Region, the GTA or remote in Canada.</p>
+      <p class="cta">
+        <a class="btn primary" href="mailto:emmaisaiaht@gmail.com">emmaisaiaht@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/emmaisaiaht">LinkedIn</a>
+        <a class="btn" href="https://github.com/Emmanuel-Isaiah">GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">© 2026 Emmanuel Isaiah · Hand-written HTML and CSS, no framework.</footer>
+</body>
+</html>

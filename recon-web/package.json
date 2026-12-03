@@ -1,0 +1,12 @@
+{
+  "name": "recon-web",
+  "version": "0.1.0",
+  "description": "Reconcile a report against its source extract, entirely in the browser",
+  "type": "module",
+  "license": "MIT",
+  "author": "Emmanuel Isaiah",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "npx --yes serve@14.2.4 ."
+  }
+}

@@ -1,0 +1,10 @@
+# Checks run on the nightly ERP orders extract before it is loaded to reporting.
+rules:
+  - { rule: row_count, min: 1 }
+  - { rule: not_null, column: order_id }
+  - { rule: unique, column: order_id }
+  - { rule: in_set, column: plant, values: [TOR, MTL, HFX] }
+  - { rule: in_set, column: status, values: [pending, shipped, cancelled] }
+  - { rule: not_null, column: qty }
+  - { rule: range, column: qty, min: 0 }
+  - { rule: sum_equals, column: amount, expected: 515.50, tolerance: 0.01 }  # control total from the ERP

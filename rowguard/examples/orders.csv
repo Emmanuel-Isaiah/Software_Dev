@@ -1,0 +1,6 @@
+order_id,plant,status,qty,amount
+1001,TOR,shipped,12,240.00
+1002,TOR,shipped,4,80.00
+1003,MTL,pending,,55.50
+1003,MTL,shipped,7,140.00
+1005,HFX,cancelled,-2,0
